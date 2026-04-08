@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perpustakaan Hub Digital - Perpustakaan Digital Modern</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Link CSS Murni -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- 1. HEADER & NAV -->
+    <header>
+      <nav class="container">
+        <div class="logo">
+          <i data-lucide="library"></i>
+          <span>Perpustakaan Hub Digital</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#catalog">Katalog</a></li>
+          <li><a href="#borrow">Pinjam</a></li>
+          <li class="nav-item-theme">
+            <a href="#contact-section">Kontak</a>
+            <button id="themeToggle" class="theme-btn" title="Ganti Tema">
+              <i data-lucide="moon" id="themeIcon"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="hero container">
+        <div class="hero-content">
+          <h1>
+            Jelajahi Dunia Lewat
+            <span class="gradient-text">Kata</span>
+          </h1>
+          <p>
+            Akses ribuan koleksi buku digital kapan saja dan di mana saja. Platform perpustakaan
+            modern untuk generasi cerdas.
+          </p>
+          <a href="#catalog" class="btn-primary">Lihat Katalog</a>
+        </div>
+      </section>
+
+      <!-- 3. CATALOG SECTION (Dynamic List) -->
+      <section id="catalog" class="catalog container">
+        <div class="section-header">
+          <div>
+            <h2>Katalog Buku</h2>
+            <p>Daftar buku terbaru yang tersedia.</p>
+          </div>
+          <div class="add-item-box">
+            <input type="text" id="newBookTitle" placeholder="Judul Buku" />
+            <input type="text" id="newBookAuthor" placeholder="Penulis" />
+            <select id="newBookCategory">
+              <option value="Fiksi">Fiksi</option>
+              <option value="Romance">Romance</option>
+              <option value="Petualangan">Petualangan</option>
+              <option value="Puisi">Puisi</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <button id="addBookBtn" class="btn-icon">
+              <i data-lucide="plus"></i>
+              Tambah
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="search-filter-bar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="searchInput" placeholder="Cari judul atau penulis..." />
+          </div>
+          <div class="filter-box">
+            <i data-lucide="filter"></i>
+            <select id="filterCategory">
+              <option value="">Semua Kategori</option>
+              <option value="Fiksi">Fiksi</option>
+              <option value="Romance">Romance</option>
+              <option value="Petualangan">Petualangan</option>
+              <option value="Puisi">Puisi</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kartu Produk (Flexbox Layout) -->
+        <div class="book-grid" id="bookGrid">
+          <!-- Item akan muncul di sini via JS -->
+        </div>
+      </section>
+
+      <!-- 4. BORROW FORM SECTION -->
+      <section id="borrow" class="borrow container">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>Form Peminjaman</h2>
+            <p>Lengkapi data untuk meminjam buku digital.</p>
+          </div>
+
+          <form id="borrowForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>
+                  <i data-lucide="user"></i>
+                  Nama Lengkap
+                </label>
+                <input type="text" id="name" placeholder="Masukkan nama Anda" />
+                <span class="error-msg" id="nameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i data-lucide="mail"></i>
+                  Email
+                </label>
+                <input type="email" id="email" placeholder="email@contoh.com" />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i data-lucide="phone"></i>
+                  Nomor Telepon
+                </label>
+                <input type="number" id="phone" placeholder="0812..." />
+                <span class="error-msg" id="phoneError"></span>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i data-lucide="book"></i>
+                  Pilih Buku
+                </label>
+                <select id="bookSelect">
+                  <option value="">-- Pilih Buku --</option>
+                </select>
+                <span class="error-msg" id="bookError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <i data-lucide="calendar"></i>
+                Durasi Pinjam
+              </label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="duration" value="7" checked />
+                  7 Hari
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="duration" value="14" />
+                  14 Hari
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="duration" value="14" />
+                  21 Hari
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="duration" value="30" />
+                  30 Hari
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="agree" />
+              <label for="agree">Saya setuju dengan syarat dan ketentuan.</label>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Kirim Permohonan</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact-section">
+      <div class="container footer-content">
+        <div class="footer-info">
+          <div class="logo">
+            <i data-lucide="library"></i>
+            <span>Perpustakaan Hub Digital</span>
+          </div>
+          <p>Solusi cerdas untuk kebutuhan literasi Anda di era digital.</p>
+          <div class="social-links-container">
+            <p style="font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--text)">
+              Hubungi Kami:
+            </p>
+            <div class="social-links">
+              <a
+                href="https://instagram.com/perpustakaan_Modernisasi"
+                target="_blank"
+                class="social-item"
+              >
+                <i data-lucide="camera"></i>
+                <span>@perpus_Modernisasi</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Tautan</h4>
+          <a href="#">Tentang</a>
+          <a href="#contact-section">Kontak</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Perpustakaan Hub Digital. Dibuat dengan ikhlas</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
